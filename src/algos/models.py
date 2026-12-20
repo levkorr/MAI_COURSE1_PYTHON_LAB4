@@ -1,5 +1,5 @@
 from .errors import StackError
-from constants import EMPTYSTACKERROR
+from constants import EMPTY_STACK_ERROR
 
 class Stack:
     def __init__(self):
@@ -10,12 +10,12 @@ class Stack:
 
     def pop(self):
         if not self._items:
-            raise StackError(EMPTYSTACKERROR)
+            raise StackError(EMPTY_STACK_ERROR)
         return self._items.pop()
 
     def peek(self):
         if not self._items:
-            raise StackError(EMPTYSTACKERROR)
+            raise StackError(EMPTY_STACK_ERROR)
         return self._items[-1]
 
     def __len__(self):

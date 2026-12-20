@@ -4,10 +4,10 @@ def generate_random(count, seed):
     rng = random.Random(seed)
     return [rng.randint(-1000,1000) for _ in range(count)]
 
-def generate_sorted(count):
+def generate_sorted(count, seed = None):
     return [i for i in range(count)]
 
-def generate_reversed(count):
+def generate_reversed(count, seed = None):
     return[i for i in range(count-1, -1, -1)]
 
 def generate_nearly_sorted(count, seed):
