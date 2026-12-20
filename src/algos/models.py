@@ -1,5 +1,5 @@
 from .errors import StackError
-from constants import EMPTY_STACK_ERROR
+from .constants import EMPTY_STACK_ERROR
 
 class Stack:
     def __init__(self):
