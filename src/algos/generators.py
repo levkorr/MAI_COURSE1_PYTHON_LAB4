@@ -1,5 +1,6 @@
 import random
 
+
 def generate_random(count, seed):
     rng = random.Random(seed)
     return [rng.randint(-1000,1000) for _ in range(count)]

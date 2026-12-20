@@ -1,7 +1,16 @@
-import time
 import csv
+import time
 from statistics import median
-from .constants import SIZES, SORTING_ALGORITHMS, GENERATORS, SEED, REPEATS, ROWS_HEADLINE
+
+from .constants import (
+    GENERATORS,
+    REPEATS,
+    ROWS_HEADLINE,
+    SEED,
+    SIZES,
+    SORTING_ALGORITHMS,
+)
+
 
 def measure_time(fn, nums):
     start = time.perf_counter()

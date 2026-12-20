@@ -1,4 +1,10 @@
+from .constants import GCD_TYPE_ERROR
+from .errors import GcdError
+
+
 def gcd_recursive(a, b):
+    if not isinstance(a, int) or not isinstance(b, int):
+        raise GcdError(GCD_TYPE_ERROR)
     a = abs(a)
     b = abs(b)
 

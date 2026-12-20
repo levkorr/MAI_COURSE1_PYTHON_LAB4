@@ -1,5 +1,14 @@
-from .generators import generate_sorted, generate_duplicates, generate_nearly_sorted, generate_random, generate_reversed
+from .generators import (
+    generate_duplicates,
+    generate_nearly_sorted,
+    generate_random,
+    generate_reversed,
+    generate_sorted,
+)
 from .sorting import bubble_sort, merge_sort
+
+GCD_EEROR = "Gcd error:"
+GCD_TYPE_ERROR = "Parameters of the wrong type"
 
 STACK_ERROR = "Stack error:"
 EMPTY_STACK_ERROR = "Stack is empty"

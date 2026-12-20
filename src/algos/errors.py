@@ -1,4 +1,5 @@
-from .constants import STACK_ERROR
+from .constants import GCD_EEROR, STACK_ERROR
+
 
 class AlgosError(Exception):
     "Родительский класс всех ошибок пакета"
@@ -6,9 +7,9 @@ class AlgosError(Exception):
 class GcdError(AlgosError):
     "Ошибка НОД"
     def __init__(self, error):
-        super().__init__(f"gcd error: {error}")
+        super().__init__(GCD_EEROR + error)
 
 class StackError(AlgosError):
     "Ошибка Стэка"
-    def __init(self,error):
+    def __init__(self,error):
         super().__init__(STACK_ERROR + error)
