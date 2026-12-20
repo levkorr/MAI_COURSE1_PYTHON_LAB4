@@ -15,7 +15,8 @@ EMPTY_STACK_ERROR = "Stack is empty"
 
 SIZES = [100, 1000, 10000]
 SORTING_ALGORITHMS = [bubble_sort, merge_sort]
-GENERATORS = [generate_sorted, generate_duplicates, generate_nearly_sorted, generate_random, generate_reversed]
+GENERATORS = [generate_sorted, generate_duplicates,
+              generate_nearly_sorted, generate_random, generate_reversed]
 REPEATS = 5
 SEED = 1
 

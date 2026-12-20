@@ -30,9 +30,10 @@ def merge(left, right):
 
     return result
 
+
 def merge_sort(nums):
 
-    if len(nums)<=1:
+    if len(nums) <= 1:
         return nums.copy()
 
     mid = len(nums)//2
