@@ -3,16 +3,16 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "medialib"
+name = "algos"
 version = "0.10.1"
-description = "Python package with a CLI for storing media"
+description = "Python package with algorithms, data structures and benchmarking"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{name = "Leo Korolyov", email = "lev@fossko.ru"}]
 
 [project.urls]
-Homepage = "https://github.com/levkorr/MAI_COURSE1_PYTHON_LAB3"
-Issues = "https://github.com/levkorr/MAI_COURSE1_PYTHON_LAB3/issues"
+Homepage = "https://github.com/levkorr/MAI_COURSE1_PYTHON_LAB4"
+Issues = "https://github.com/levkorr/MAI_COURSE1_PYTHON_LAB4/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -22,6 +22,6 @@ pythonpath = ["src"]
 
 [project.optional-dependencies]
 dev = [
-    "pytest==9.1.1",
-    "ruff==0.16.8"
+    "pytest==9.2.0",
+    "ruff==0.17.8"
 ]
