@@ -1,4 +1,17 @@
+from .constants import WRONG_TYPE_SORT
+from .errors import SortError
+
+
+def sort_validation(nums):
+    if not isinstance(nums, list):
+        raise SortError(WRONG_TYPE_SORT)
+    if not all(isinstance(num, int) for num in nums):
+        raise SortError(WRONG_TYPE_SORT)
+
+
 def bubble_sort(nums):
+    sort_validation(nums)
+
     nums = nums.copy()
     swapped = True
     n = len(nums)-1
@@ -13,6 +26,7 @@ def bubble_sort(nums):
 
 
 def merge(left, right):
+
     result = []
     i = 0
     j = 0
@@ -32,6 +46,7 @@ def merge(left, right):
 
 
 def merge_sort(nums):
+    sort_validation(nums)
 
     if len(nums) <= 1:
         return nums.copy()

@@ -23,4 +23,4 @@ class Stack:
         return len(self._items)
 
     def __bool__(self):
-        return False if len(self._items) == 0 else True
+        return len(self._items) != 0

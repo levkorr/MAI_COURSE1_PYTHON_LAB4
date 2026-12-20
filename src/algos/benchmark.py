@@ -8,9 +8,10 @@ from .constants import (
     ROWS_HEADLINE,
     SEED,
     SIZES,
-    SORTING_ALGORITHMS,
 )
+from .sorting import bubble_sort, merge_sort
 
+SORTING_ALGORITHMS = [bubble_sort, merge_sort]
 
 def measure_time(fn, nums):
     start = time.perf_counter()

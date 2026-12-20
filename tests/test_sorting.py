@@ -1,6 +1,8 @@
 import pytest
 
-from algos.constants import SIZES, SORTING_ALGORITHMS
+from algos.benchmark import SORTING_ALGORITHMS
+from algos.constants import SIZES
+from algos.errors import SortError
 from algos.generators import generate_random
 
 
@@ -27,3 +29,21 @@ def test_sorting_random(fn, count, seed):
     nums = generate_random(count, seed)
 
     assert fn(nums) == sorted(nums)
+
+@pytest.mark.parametrize("fn", SORTING_ALGORITHMS)
+@pytest.mark.parametrize("nums", [
+    # Неверный тип аргумента
+    123,
+    "123",
+    None,
+    (1, 2, 3),
+
+    # Неверный тип элементов списка
+    [1, "2", 3],
+    [1, 2.5, 3],
+    [1, None, 3],
+    [[1], [2], [3]],
+])
+def test_sorting_invalid_input(fn, nums):
+    with pytest.raises(SortError):
+        fn(nums)

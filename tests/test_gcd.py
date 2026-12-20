@@ -40,3 +40,4 @@ def test_gcd(a, b, expected):
 def test_gcd_invalid_input(a, b):
     with pytest.raises(GcdError):
         gcd_recursive(a, b)
+        gcd_iterative(a, b)

@@ -1,4 +1,4 @@
-from .constants import GCD_EEROR, STACK_ERROR
+from .constants import GCD_EEROR, SORT_ERROR, STACK_ERROR
 
 
 class AlgosError(Exception):
@@ -17,3 +17,10 @@ class StackError(AlgosError):
 
     def __init__(self, error):
         super().__init__(STACK_ERROR + error)
+
+
+class SortError(AlgosError):
+    "Ошибка сортировки"
+
+    def __init__(self, error):
+        super().__init__(SORT_ERROR + error)

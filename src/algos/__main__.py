@@ -1,4 +1,5 @@
 import sys
+
 from .benchmark import run_benchmark
 from .errors import AlgosError
 
