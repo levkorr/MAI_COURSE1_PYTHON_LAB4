@@ -5,6 +5,7 @@ from .errors import AlgosError
 
 
 def main():
+    """ Запускает benchmark """
     run_benchmark()
 
 

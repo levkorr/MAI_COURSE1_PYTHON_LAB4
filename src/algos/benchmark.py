@@ -14,6 +14,15 @@ from .sorting import bubble_sort, merge_sort
 SORTING_ALGORITHMS = [bubble_sort, merge_sort]
 
 def measure_time(fn, nums):
+    """ Измеряет время выполнения функции
+
+    Args:
+        fn: Функция сортировки
+        nums: Входной список
+
+    Returns:
+        float: Время выполнения функции в секундах
+    """
     start = time.perf_counter()
     fn(nums)
     end = time.perf_counter()
@@ -21,11 +30,29 @@ def measure_time(fn, nums):
 
 
 def benchmark(fn, nums, repeats=5):
+    """ Выполняет несколько замеров времени работы алгоритма
+
+    Args:
+        fn: Функция сортировки
+        nums: Исходный список
+        repeats: Количество повторов
+
+    Returns:
+        float: Медианное время выполнения в секундах
+    """
     runs = [measure_time(fn, nums.copy()) for _ in range(repeats)]
     return median(runs)
 
 
 def run_benchmark():
+    """ Сравнивает время выполнения сортировок на различных наборах данных
+        записывает результаты в CSV-файл
+    Args:
+        None
+
+    Returns:
+        None
+    """
     with open("benchmark.csv", "w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(ROWS_HEADLINE)

@@ -3,6 +3,18 @@ from .errors import SortError
 
 
 def sort_validation(nums):
+    """ Проверяет тип списка и его элементов
+
+    Args:
+        nums: Список целых чисел
+
+    Returns:
+        None
+
+    Raises:
+        SortError: Если аргумент не является списком или содержит
+            элементы недопустимого типа
+    """
     if not isinstance(nums, list):
         raise SortError(WRONG_TYPE_SORT)
     if not all(isinstance(num, int) for num in nums):
@@ -10,6 +22,17 @@ def sort_validation(nums):
 
 
 def bubble_sort(nums):
+    """ Сортирует список методом пузырька по возрастанию
+
+    Args:
+        nums: Список целых чисел
+
+    Returns:
+        nums: Новый отсортированный список
+
+    Raises:
+        SortError: Если переданы данные недопустимого типа
+    """
     sort_validation(nums)
 
     nums = nums.copy()
@@ -26,7 +49,15 @@ def bubble_sort(nums):
 
 
 def merge(left, right):
+    """ Объединяет два отсортированных списка в один
 
+    Args:
+        left: Первый отсортированный список
+        right: Второй отсортированный список
+
+    Returns:
+        result: Новый отсортированный список
+    """
     result = []
     i = 0
     j = 0
@@ -46,6 +77,17 @@ def merge(left, right):
 
 
 def merge_sort(nums):
+    """ Сортирует список методом слияния по возрастанию
+
+    Args:
+        nums: Список целых чисел
+
+    Returns:
+        list: Новый отсортированный список
+
+    Raises:
+        SortError: Если переданы данные недопустимого типа
+    """
     sort_validation(nums)
 
     if len(nums) <= 1:

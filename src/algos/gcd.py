@@ -3,11 +3,36 @@ from .errors import GcdError
 
 
 def gcd_validation(a, b):
+    """ Проверяет типы аргументов для нахождения НОД
+
+    Args:
+        a: Первое целое число
+        b: Второе целое число
+
+    Returns:
+        None
+
+    Raises:
+        GcdError: Если один из аргументов не является целым числом
+    """
     if not isinstance(a, int) or not isinstance(b, int):
         raise GcdError(GCD_TYPE_ERROR)
 
 
 def gcd_recursive(a, b):
+    """ Находит НОД двух чисел рекурсивным алгоритмом Евклида
+
+    Args:
+        a: Первое целое число
+        b: Второе целое число
+
+    Returns:
+        int: Наибольший общий делитель двух чисел
+
+    Raises:
+        GcdError: Если один из аргументов не является целым числом
+        RecursionError: Если превышена допустимая глубина рекурсии
+    """
     gcd_validation(a, b)
     a = abs(a)
     b = abs(b)
@@ -19,6 +44,18 @@ def gcd_recursive(a, b):
 
 
 def gcd_iterative(a, b):
+    """ Находит НОД двух чисел итеративным алгоритмом Евклида
+
+    Args:
+        a: Первое целое число
+        b: Второе целое число
+
+    Returns:
+        int: Наибольший общий делитель двух чисел
+
+    Raises:
+        GcdError: Если один из аргументов не является целым числом
+    """
     gcd_validation(a, b)
     a = abs(a)
     b = abs(b)
