@@ -1,13 +1,17 @@
+from typing import Generic, TypeVar
+
 from .constants import EMPTY_STACK_ERROR
 from .errors import StackError
 
+T = TypeVar("T")
 
-class Stack:
+
+class Stack(Generic[T]):
     """ Стек, работающий по принципу LIFO """
-    def __init__(self):
-        self._items = []
+    def __init__(self) -> None:
+        self._items: list[T] = []
 
-    def push(self, item):
+    def push(self, item: T) -> None:
         """ Добавляет элемент на вершину стека
 
         Args:
@@ -18,7 +22,7 @@ class Stack:
         """
         self._items.append(item)
 
-    def pop(self):
+    def pop(self) -> T:
         """ Удаляет и возвращает верхний элемент стека
 
         Returns:
@@ -31,7 +35,7 @@ class Stack:
             raise StackError(EMPTY_STACK_ERROR)
         return self._items.pop()
 
-    def peek(self):
+    def peek(self) -> T:
         """ Возвращает верхний элемент стека
 
         Returns:
@@ -44,10 +48,10 @@ class Stack:
             raise StackError(EMPTY_STACK_ERROR)
         return self._items[-1]
 
-    def __len__(self):
+    def __len__(self) -> int:
         """ Возвращает количество элементов в стеке """
         return len(self._items)
 
-    def __bool__(self):
+    def __bool__(self) -> bool:
         """ Возвращает True, если стек не пуст, иначе False """
         return len(self._items) != 0

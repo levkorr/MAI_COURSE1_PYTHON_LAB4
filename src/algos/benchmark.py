@@ -1,5 +1,6 @@
 import csv
 import time
+from collections.abc import Callable
 from statistics import median
 
 from .constants import (
@@ -11,9 +12,11 @@ from .constants import (
 )
 from .sorting import bubble_sort, merge_sort
 
-SORTING_ALGORITHMS = [bubble_sort, merge_sort]
+SortingFunction = Callable[[list[int]], list[int]]
+SORTING_ALGORITHMS: list[SortingFunction] = [bubble_sort, merge_sort]
 
-def measure_time(fn, nums):
+
+def measure_time(fn: SortingFunction, nums: list[int]) -> float:
     """ Измеряет время выполнения функции
 
     Args:
@@ -29,7 +32,7 @@ def measure_time(fn, nums):
     return end-start
 
 
-def benchmark(fn, nums, repeats=5):
+def benchmark(fn: SortingFunction, nums: list[int], repeats: int = 5) -> float:
     """ Выполняет несколько замеров времени работы алгоритма
 
     Args:
@@ -44,7 +47,7 @@ def benchmark(fn, nums, repeats=5):
     return median(runs)
 
 
-def run_benchmark():
+def run_benchmark() -> None:
     """ Сравнивает время выполнения сортировок на различных наборах данных
         записывает результаты в CSV-файл
     Args:

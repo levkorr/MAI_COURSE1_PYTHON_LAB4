@@ -1,7 +1,7 @@
 import random
 
 
-def generate_random(count, seed):
+def generate_random(count: int, seed: int) -> list[int]:
     """ Генерирует список случайных целых чисел
 
     Args:
@@ -15,7 +15,7 @@ def generate_random(count, seed):
     return [rng.randint(-1000, 1000) for _ in range(count)]
 
 
-def generate_sorted(count, seed=None):
+def generate_sorted(count: int, seed: int | None = None) -> list[int]:
     """ Генерирует список чисел в порядке возрастания
 
     Args:
@@ -28,7 +28,7 @@ def generate_sorted(count, seed=None):
     return [i for i in range(count)]
 
 
-def generate_reversed(count, seed=None):
+def generate_reversed(count: int, seed: int | None = None) -> list[int]:
     """ Генерирует список чисел в порядке убывания
 
     Args:
@@ -41,7 +41,7 @@ def generate_reversed(count, seed=None):
     return [i for i in range(count-1, -1, -1)]
 
 
-def generate_nearly_sorted(count, seed):
+def generate_nearly_sorted(count: int, seed: int) -> list[int]:
     """ Генерирует почти отсортированный список перестановками соседних элементов
 
     Args:
@@ -59,7 +59,7 @@ def generate_nearly_sorted(count, seed):
     return nums
 
 
-def generate_duplicates(count, seed):
+def generate_duplicates(count: int, seed: int) -> list[int]:
     """ Генерирует список с большим количеством повторяющихся элементов
 
     Args:

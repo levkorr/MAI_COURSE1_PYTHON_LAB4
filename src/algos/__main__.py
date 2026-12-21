@@ -4,7 +4,7 @@ from .benchmark import run_benchmark
 from .errors import AlgosError
 
 
-def main():
+def main() -> None:
     """ Запускает benchmark """
     run_benchmark()
 

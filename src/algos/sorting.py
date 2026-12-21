@@ -2,7 +2,7 @@ from .constants import WRONG_TYPE_SORT
 from .errors import SortError
 
 
-def sort_validation(nums):
+def sort_validation(nums: object) -> None:
     """ Проверяет тип списка и его элементов
 
     Args:
@@ -21,7 +21,7 @@ def sort_validation(nums):
         raise SortError(WRONG_TYPE_SORT)
 
 
-def bubble_sort(nums):
+def bubble_sort(nums: list[int]) -> list[int]:
     """ Сортирует список методом пузырька по возрастанию
 
     Args:
@@ -48,7 +48,7 @@ def bubble_sort(nums):
     return nums
 
 
-def merge(left, right):
+def merge(left: list[int], right: list[int]) -> list[int]:
     """ Объединяет два отсортированных списка в один
 
     Args:
@@ -76,7 +76,7 @@ def merge(left, right):
     return result
 
 
-def merge_sort(nums):
+def merge_sort(nums: list[int]) -> list[int]:
     """ Сортирует список методом слияния по возрастанию
 
     Args:

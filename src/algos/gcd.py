@@ -2,7 +2,7 @@ from .constants import GCD_TYPE_ERROR
 from .errors import GcdError
 
 
-def gcd_validation(a, b):
+def gcd_validation(a: object, b: object) -> None:
     """ Проверяет типы аргументов для нахождения НОД
 
     Args:
@@ -19,7 +19,7 @@ def gcd_validation(a, b):
         raise GcdError(GCD_TYPE_ERROR)
 
 
-def gcd_recursive(a, b):
+def gcd_recursive(a: int, b: int) -> int:
     """ Находит НОД двух чисел рекурсивным алгоритмом Евклида
 
     Args:
@@ -43,7 +43,7 @@ def gcd_recursive(a, b):
     return gcd_recursive(b, a % b)
 
 
-def gcd_iterative(a, b):
+def gcd_iterative(a: int, b: int) -> int:
     """ Находит НОД двух чисел итеративным алгоритмом Евклида
 
     Args:
